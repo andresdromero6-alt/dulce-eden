@@ -17,7 +17,8 @@ Página web de venta de alfajores de **Dulce Edén** (Santa Marta, Colombia), en
 ## Cómo editar
 
 - **Sabores:** en `index.html`, sección `<section class="sabores">`. Cada `<li class="sabor">` es un sabor.
-- **Pasar un sabor de "Coming soon" a disponible:** copia la estructura de un sabor disponible (con el enlace `<a>` y "Pedir este sabor") y quita la clase `sabor-pronto` y la etiqueta `<span class="pronto">`.
+- **Descripción de un sabor (la ficha que se abre al tocarlo):** edita el texto de `data-desc="..."` de ese sabor. El nombre está en `data-nombre`.
+- **Pasar un sabor de "Coming soon" a disponible:** copia la estructura de un sabor disponible (con el enlace `<a>` y "Pedir este sabor") quita la clase `sabor-pronto`, cambia `data-disponible="no"` por `"si"` y reemplaza la etiqueta `<span class="pronto">` por `<span class="sabor-pedir">Ver sabor</span>`.
 - **Enlace de WhatsApp:** busca `wa.me/message/` en `index.html` y reemplázalo en todos los sitios.
 - **Colores:** variables al inicio de `styles.css` (`--beige`, `--crema`, `--chocolate`).
 

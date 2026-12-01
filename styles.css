@@ -188,7 +188,7 @@ ul, ol { padding: 0; list-style: none; }
   transition: transform .4s var(--sale), box-shadow .4s var(--sale);
 }
 .sabor > a { display: block; text-decoration: none; border-radius: inherit; }
-.sabor > a, .sabor-pronto { padding: 1.6rem 1rem 1.4rem; }
+.sabor > a { padding: 1.6rem 1rem 1.4rem; }
 .sabor img {
   width: 82%; margin: 0 auto;
   filter: drop-shadow(0 10px 8px rgba(47, 21, 8, .22));
@@ -220,6 +220,63 @@ ul, ol { padding: 0; list-style: none; }
   transition: opacity .5s var(--espera, 0ms), transform .7s var(--rebote) var(--espera, 0ms), box-shadow .4s var(--sale);
 }
 .js [data-ver].visto:not(.sabor-pronto):hover { transform: translateY(-6px); transition-delay: 0s; transition-duration: .4s; }
+
+/* ───────── Ficha de sabor ───────── */
+.ficha {
+  width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; border-radius: 2rem; overflow: auto;
+  background: var(--crema); color: var(--chocolate);
+  box-shadow: 0 40px 80px -30px rgba(47, 21, 8, .7);
+}
+.ficha[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); animation: ficha-entra .45s var(--sale); }
+.ficha::backdrop { background: rgba(47, 21, 8, .55); backdrop-filter: blur(4px); animation: fondo-entra .3s both; }
+@keyframes ficha-entra { from { opacity: 0; transform: translateY(2rem) scale(.96); } }
+@keyframes fondo-entra { from { opacity: 0; } }
+@keyframes foto-entra { from { opacity: 0; transform: rotate(-18deg) scale(.6); } }
+@keyframes texto-entra { from { opacity: 0; transform: translateX(1.2rem); } }
+
+.ficha-foto {
+  display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(closest-side, var(--vainilla) 0 62%, transparent 64%) center / 100% 100% no-repeat, var(--beige);
+}
+.ficha-foto img { width: 100%; filter: drop-shadow(0 18px 14px rgba(47, 21, 8, .3)); animation: foto-entra .7s var(--rebote) both; }
+.ficha-texto { padding: clamp(1.8rem, 4vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; animation: texto-entra .5s var(--sale) .1s both; }
+.ficha-estado {
+  font: 700 .72rem/1 var(--texto); letter-spacing: .14em; text-transform: uppercase;
+  padding: .42rem .8rem; border-radius: 999px; background: var(--vainilla); color: var(--chocolate);
+}
+.ficha h2 { font: italic 400 clamp(2.4rem, 5vw, 3.6rem)/1 var(--display); letter-spacing: -.015em; margin-top: 1rem; text-wrap: balance; }
+.ficha-desc { margin-top: 1rem; color: var(--cacao); max-width: 38ch; }
+.ficha-datos { margin: 1.3rem 0 1.8rem; display: grid; gap: .45rem; font-size: .93rem; font-weight: 600; }
+.ficha-datos li { padding-left: 1.3rem; position: relative; }
+.ficha-datos li::before { content: ""; position: absolute; left: 0; top: .52em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--caramelo); }
+.ficha-nav { display: flex; gap: 1.4rem; margin-top: auto; padding-top: 1.8rem; width: 100%; justify-content: space-between; }
+.ficha-nav button {
+  font: 600 .85rem/1 var(--texto); color: var(--cacao); background: none; border: 0; padding: .4rem 0; cursor: pointer;
+  border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
+}
+.ficha-nav button:hover { color: var(--chocolate); border-color: currentColor; }
+.ficha-cerrar {
+  position: absolute; right: 1rem; top: 1rem; z-index: 2;
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: var(--chocolate); color: var(--crema); cursor: pointer;
+  transition: transform .3s var(--sale);
+}
+.ficha-cerrar:hover { transform: rotate(90deg); }
+
+/* ficha de un sabor que aún no está */
+.ficha.es-pronto .ficha-foto img { filter: grayscale(1) opacity(.55); }
+.ficha.es-pronto .ficha-foto { background: #ece6df; }
+.ficha.es-pronto .ficha-estado { background: #e4dcd3; color: #6f665f; }
+
+@media (max-width: 44rem) {
+  .ficha { margin: auto auto 0; width: 100vw; max-width: none; border-radius: 1.8rem 1.8rem 0 0; max-height: 92dvh; }
+  .ficha[open] { grid-template-columns: 1fr; animation-name: ficha-sube; }
+  .ficha-foto { padding: 1.5rem 3.5rem .5rem; }
+  .ficha-foto img { max-width: 15rem; }
+  .ficha-texto .btn { align-self: stretch; justify-content: center; }
+}
+@keyframes ficha-sube { from { transform: translateY(100%); } }
 
 /* ───────── Cómo pedir ───────── */
 .pedir {
