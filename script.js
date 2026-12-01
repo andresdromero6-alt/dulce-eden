@@ -1,39 +1,33 @@
 // Dulce Edén — movimiento
 (function () {
-  var raiz = document.documentElement;
-  raiz.classList.add('js');
-
+  document.documentElement.classList.add('js');
   var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Los sabores llegan rodando cuando entran en pantalla
-  var rodantes = document.querySelectorAll('[data-rodar]');
+  // Los sabores aparecen uno tras otro al entrar en pantalla
+  var items = document.querySelectorAll('[data-ver]');
   if (sinMovimiento || !('IntersectionObserver' in window)) {
-    rodantes.forEach(function (el) { el.classList.add('visto'); });
-  } else {
-    var ojo = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); }
-      });
-    }, { threshold: 0.3 });
-    rodantes.forEach(function (el) { ojo.observe(el); });
+    items.forEach(function (el) { el.classList.add('visto'); });
+    return;
   }
+  var ojo = new IntersectionObserver(function (entradas) {
+    var n = 0;
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--espera', (n++ * 90) + 'ms');
+      e.target.classList.add('visto');
+      ojo.unobserve(e.target);
+    });
+  }, { threshold: 0.25 });
+  items.forEach(function (el) { ojo.observe(el); });
 
-  // Los alfajores de la portada giran un poco al hacer scroll
-  if (!sinMovimiento) {
-    var oes = document.querySelectorAll('.ho .o');
-    var pendiente = false;
-    window.addEventListener('scroll', function () {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        if (y < window.innerHeight * 1.3) {
-          oes.forEach(function (o, i) {
-            o.style.setProperty('--giro', (y * (0.16 + i * 0.05)).toFixed(1) + 'deg');
-          });
-        }
-        pendiente = false;
-      });
+  // La vitrina de la portada sigue un poco al cursor
+  var vitrina = document.querySelector('.vitrina');
+  if (vitrina && window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('pointermove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5).toFixed(3);
+      var y = (e.clientY / window.innerHeight - 0.5).toFixed(3);
+      vitrina.style.setProperty('--mx', x);
+      vitrina.style.setProperty('--my', y);
     }, { passive: true });
   }
 })();
